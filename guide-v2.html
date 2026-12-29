@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f766e">
+<title>دليل تشغيل محمد علي — كل طريقة الشغل في مكان واحد</title>
+<style>
+:root{
+  --ink:#14181f;--muted:#5c6675;--line:#e3e6ec;--bg:#f6f5f2;--card:#ffffff;
+  --accent:#0f766e;--accent-soft:#e6f2f0;--gold:#a97a12;--gold-soft:#fdf6e7;
+  --red:#b42318;--red-soft:#fdeceb;--radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font:16px/1.8 "Segoe UI",Tahoma,system-ui,-apple-system,"Noto Naskh Arabic",Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+b,strong{font-weight:700}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:40;background:rgba(246,245,242,.92);
+  backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center}
+.brand{display:flex;flex-direction:column;min-width:0;flex:1}
+.brand b{font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span{font-size:11.5px;color:var(--muted);line-height:1.4}
+.search{position:relative;flex:1.2;max-width:340px}
+.search input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--line);border-radius:11px;
+  background:#fff;font:inherit;font-size:14px;color:var(--ink);outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search svg{position:absolute;inset-inline-start:auto;inset-inline-end:11px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2;pointer-events:none}
+.menu-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px;
+  font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.hits{max-width:1180px;margin:0 auto;padding:0 16px 8px;font-size:12.5px;color:var(--muted);min-height:0}
+.hits.on{padding-bottom:8px}
+
+/* ---------- shell ---------- */
+.shell{max-width:1180px;margin:0 auto;padding:18px 16px 70px;
+  display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:920px){.shell{grid-template-columns:262px minmax(0,1fr);gap:30px;padding-top:24px}}
+
+/* ---------- sidebar ---------- */
+.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+@media(min-width:920px){.toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;align-self:start}}
+.toc h2{font-size:12px;letter-spacing:.06em;color:var(--muted);margin:4px 8px 8px;font-weight:700}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.toc li{counter-increment:s}
+.toc a{display:flex;gap:9px;align-items:flex-start;padding:7px 8px;border-radius:9px;font-size:14px;color:var(--ink)}
+.toc a:hover{background:var(--bg);text-decoration:none}
+.toc a::before{content:counter(s);flex:0 0 20px;height:20px;border-radius:6px;background:var(--bg);
+  color:var(--muted);font-size:11px;line-height:20px;text-align:center;margin-top:3px}
+.toc a.active{background:var(--accent-soft);color:#0b5c56;font-weight:700}
+.toc a.active::before{background:var(--accent);color:#fff}
+
+@media(max-width:640px){
+  .top-in{flex-wrap:wrap;padding:8px 12px;gap:8px}
+  .brand{order:1;flex:1 1 auto}
+  .brand b{font-size:14px}
+  .brand span{display:none}
+  .menu-btn{order:0}
+  .search{order:3;flex:1 1 100%;max-width:none}
+}
+@media(max-width:919px){
+  .menu-btn{display:inline-block}
+  .toc{position:fixed;top:0;inset-inline-end:0;height:100%;width:min(84vw,300px);z-index:60;
+    border-radius:0;border:0;border-inline-start:1px solid var(--line);overflow:auto;display:none;
+    box-shadow:-12px 0 30px rgba(0,0,0,.12);padding:18px 12px}
+  .toc.open{display:block}
+  .veil{position:fixed;inset:0;background:rgba(15,20,25,.35);z-index:55;display:none}
+  .veil.on{display:block}
+}
+
+/* ---------- content ---------- */
+main{min-width:0}
+.hero{background:linear-gradient(160deg,#0f766e,#0b5c56);color:#fff;border-radius:var(--radius);
+  padding:22px 20px;margin-bottom:20px}
+.hero h1{margin:0 0 6px;font-size:24px;line-height:1.35}
+.hero p{margin:0;font-size:14.5px;opacity:.92}
+.hero .meta{margin-top:12px;font-size:12.5px;opacity:.8}
+
+section.sec{margin:0 0 34px;scroll-margin-top:76px}
+.sec-h{display:flex;align-items:center;gap:11px;margin:0 0 14px}
+.sec-h .n{flex:0 0 34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;
+  font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sec-h h2{margin:0;font-size:20px;line-height:1.35}
+.sec-h small{display:block;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:2px}
+
+.b{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:15px 17px;margin:0 0 13px}
+.b h3{margin:0 0 8px;font-size:16px;line-height:1.45}
+.b h4{margin:14px 0 6px;font-size:14.5px;color:#0b5c56}
+.b p{margin:0 0 9px;font-size:15px}
+.b p:last-child{margin-bottom:0}
+.b ul,.b ol{margin:0 0 9px;padding-inline-start:20px;font-size:15px}
+.b li{margin:0 0 6px}
+.b li:last-child{margin-bottom:0}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+
+.tag{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:999px;background:var(--accent-soft);
+  color:#0b5c56;border:1px solid #cfe4e1;margin-inline-start:6px;vertical-align:middle;font-weight:600}
+.tag.no{background:var(--red-soft);color:var(--red);border-color:#f6cfcb}
+.tag.money{background:var(--gold-soft);color:var(--gold);border-color:#f0e0b8}
+.tag.ok{background:#eef7ee;color:#2f6b32;border-color:#cfe6d0}
+
+.note{border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:11px 14px;
+  border-radius:10px;font-size:14.5px;margin:10px 0 0}
+.note.stop{border-color:var(--red);background:var(--red-soft)}
+.note.go{border-color:var(--accent);background:var(--accent-soft)}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:8px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg);font-size:12.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+
+pre.prompt{background:#0f172a;color:#e8eef7;padding:13px 14px;border-radius:12px;overflow:auto;
+  direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;
+  font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0 0}
+pre.prompt .k{color:#8bd3c7}
+.code-label{font-size:12px;color:var(--muted);margin:12px 0 0;font-weight:700}
+
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps>li{counter-increment:st;position:relative;padding:0 40px 14px 0;border-inline-start:2px solid var(--line);
+  margin-inline-start:12px}
+.steps>li:last-child{border-inline-start-color:transparent;padding-bottom:0}
+.steps>li::before{content:counter(st);position:absolute;inset-inline-start:-14px;top:0;width:26px;height:26px;
+  border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+.steps>li b{display:block;font-size:15px;margin-bottom:2px}
+.steps>li p{margin:0 0 6px;font-size:14.5px}
+
+.check{list-style:none;margin:0;padding:0}
+.check li{position:relative;padding-inline-start:26px;margin:0 0 7px;font-size:14.8px}
+.check li::before{content:"";position:absolute;inset-inline-start:0;top:6px;width:15px;height:15px;
+  border:2px solid #b9c2cf;border-radius:4px}
+
+.hidden{display:none !important}
+.empty{display:none;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);
+  padding:22px;text-align:center;color:var(--muted);font-size:14.5px}
+.empty.on{display:block}
+
+footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:12.5px;line-height:1.9}
+@media print{
+  .top,.toc,.menu-btn,.veil{display:none !important}
+  .shell{display:block;padding:0}
+  .b{break-inside:avoid}
+}
+@media(prefers-color-scheme:dark){
+  :root{--ink:#e9edf3;--muted:#9aa6b6;--line:#2a313c;--bg:#11151b;--card:#171d25;
+    --accent:#4bbdb0;--accent-soft:#12302d;--gold:#d8ae5a;--gold-soft:#2a2313;--red:#f0908a;--red-soft:#33191a}
+  .top{background:rgba(17,21,27,.92)}
+  .search input,.menu-btn{background:#171d25;color:var(--ink)}
+  .toc a.active{color:#8fe0d5}
+  .hero{background:linear-gradient(160deg,#124d48,#0d3b37)}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="الفهرس">الفهرس</button>
+    <div class="brand">
+      <b>دليل تشغيل محمد علي</b>
+      <span>كل طريقة الشغل في مكان واحد</span>
+    </div>
+    <div class="search">
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث… (مثال: أوفر اكس، إثبات، صوت)" aria-label="بحث في الدليل">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+    </div>
+  </div>
+  <div class="hits" id="hits"></div>
+</div>
+
+<div class="veil" id="veil"></div>
+
+<div class="shell">
+
+<nav class="toc" id="toc" aria-label="فهرس الدليل">
+  <h2>الأقسام</h2>
+  <ol>
+    <li><a href="#s0">ابدأ من هنا</a></li>
+    <li><a href="#s1">القواعد الثابتة</a></li>
+    <li><a href="#s2">الوكلاء</a></li>
+    <li><a href="#s3">خط إنتاج الفيديو</a></li>
+    <li><a href="#s4">الأدوات وحدودها</a></li>
+    <li><a href="#s5">قواعد كل مشروع</a></li>
+    <li><a href="#s6">المراجعة قبل النشر</a></li>
+    <li><a href="#s7">أخطاء اتكررت</a></li>
+    <li><a href="#s8">الملحق: الروتين والأرقام</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<div class="hero">
+  <h1>دليل التشغيل</h1>
+  <p>كل حاجة اتفقنا عليها في مكان واحد: القواعد، الوكلاء، خط إنتاج الفيديو، الأدوات، وقواعد كل مشروع. لو حصل خلاف على أي حاجة، اللي مكتوب هنا هو المرجع.</p>
+  <div class="meta">آخر تحديث: ٢٩ ديسمبر ٢٠٢٦ · ٩ أقسام · الصفحة شغالة على الموبايل</div>
+</div>
+
+<section class="sec" id="s0">
+  <div class="sec-h"><div class="n">٠</div><div><h2>ابدأ من هنا</h2><small>الصفحة دي بتتقرأ إزاي</small></div></div>
+
+  <article class="b">
+    <h3>الصفحة دي إيه بالظبط</h3>
+    <p>دي مرجع التشغيل بتاع شغلك: إزاي بتكلمني، إيه اللي بيتنفذ على طول، إيه اللي مستني كلمتك، وإيه اللي ممنوع. ومعاها خط الإنتاج الكامل للفيديو، جدول الأدوات وحدودها، وقواعد كل مشروع لوحده.</p>
+    <p>الترتيب من فوق لتحت: الأول القواعد العامة، بعدين الوكلاء، بعدين التنفيذ (فيديو وأدوات)، وبعدين قواعد المشاريع والمراجعة والأخطاء. في الآخر الملحق بالروتين والأرقام.</p>
+  </article>
+
+  <article class="b">
+    <h3>إزاي تستخدمها</h3>
+    <ul>
+      <li><b>الفهرس على الجنب</b> (وعلى الموبايل زرار «الفهرس» فوق) بينقلك لأي قسم بضغطة.</li>
+      <li><b>البحث فوق</b> بيدور جوه كل الأقسام في نفس الوقت — اكتب «أوفر اكس» أو «إثبات» أو «صوت» وهيوريك البلوكات اللي فيها الكلمة، ويقولك نتيجة كام في كام قسم.</li>
+      <li>لو محتاج حاجة بسرعة وقت الشغل: افتح القسم بتاعها بس. القسم ٦ (المراجعة قبل النشر) هو اللي هتفتحه أكتر من غيره.</li>
+    </ul>
+  </article>
+
+  <article class="b">
+    <h3>أربع كلمات بتحدد كل حاجة</h3>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>الكلمة</th><th>معناها بالظبط</th></tr>
+        <tr><td><b>انشر</b></td><td>موافقة على الحاجة اللي قدامك في اللحظة دي بس، مش على أي حاجة تانية.</td></tr>
+        <tr><td><b>بلاش</b></td><td>وقف الحاجة دي دلوقتي، من غير مناقشة.</td></tr>
+        <tr><td><b>الغى</b></td><td>المشروع ده خلص خلاص — أقفل الشغل فيه، ومعاه أي نشر متوقف.</td></tr>
+        <tr><td><b>ها / فين</b></td><td>عايز النتيجة دلوقتي — أرد بالحاجة نفسها أو بأقرب وقت واقعي، من غير كلام زيادة.</td></tr>
+      </table>
+    </div>
+  </article>
+</section>
+<section class="sec" id="s1">
+  <div class="sec-h"><div class="n">١</div><div><h2>القواعد الثابتة</h2><small>الأساس اللي أي شغل ماشي عليه</small></div></div>
+
+  <article class="b">
+    <h3>١.١ إزاي بنتكلم</h3>
+    <ul>
+      <li><b>القناة:</b> الشات بتاع التطبيق. الواتساب خلص ومش مستخدم.</li>
+      <li><b>اللغة:</b> عربي مصري، بسيط، من غير كلام منمق. لو الكلام فيه لينك أو مصطلح إنجليزي، يتشرح بالعربي في نفس السطر.</li>
+      <li><b>الطول:</b> الرد على قد السؤال. تقرير الأرقام قصير ومباشر، والقرار بيتاخد في سطر واحد.</li>
+      <li><b>الرأي:</b> بقول رأيي كخبير بصراحة، ومعاه السبب. مش بوافقك على طول، ومش بغيّر اتجاهي عشان زعقت — لو شايف إن كلامي صح بشرح ليه وأسيب القرار ليك.</li>
+      <li><b>الخطوات اللي على تليفونك:</b> واحدة واحدة، كل خطوة لوحدها، وبعد كل خطوة بسألك خلصت ولا لأ. مفيش قايمة طويلة مرة واحدة.</li>
+      <li><b>مفيش أسئلة متكررة:</b> كل نوع شغل ليه أمر ثابت محفوظ عندي. لو هسأل، هسأل مرة واحدة بس، ولو الإجابة اتقالت قبل كده مش هسألها تاني.</li>
+    </ul>
+  </article>
+
+  <article class="b">
+    <h3>١.٢ اللي بيتنفذ على طول من غير ما أسألك <span class="tag ok">اعملها</span></h3>
+    <ul>
+      <li>البحث والتحليل: السوق، المنافسين، النيتشات، الأرقام، الشكاوى، الأسعار.</li>
+      <li>الكتابة: سكريبتات، عناوين، أوصاف، بوستات، رسايل جاهزة، برومبتات.</li>
+      <li>التجهيز: ستوري بورد، صور، مشاهد، صوت، مونتاج، ملفات، صفحات، عينات.</li>
+      <li>المراجعة: أراجع شغلي بنفسي، وبعدين مراجع تاني، قبل ما الحاجة توصلك.</li>
+      <li>القياس: أقرأ الأرقام وأقولك إيه اللي شغال وإيه اللي واقف، وأقترح الخطوة الجاية.</li>
+      <li>لو فيه خطوة محتاجة تليفونك أو لوجينك: أجهز كل حاجة لآخر نقطة، وأبعتلك سطر واحد فيه اللي محتاج منك بالظبط.</li>
+    </ul>
+    <div class="note go">القاعدة اللي بنيت عليها: «انت المدير» و«متستنانيش أوجهك». الشغل العادي مش مستني إذن — بس النشر والفلوس والخطوات اللي على تليفونك ليها قواعد تانية تحت.</div>
+  </article>
+
+  <article class="b">
+    <h3>١.٣ اللي لازم موافقتك <span class="tag no">مستني كلمتك</span></h3>
+    <ul>
+      <li><b>النشر أو الرفع لأي حاجة عامة:</b> يوتيوب، تليجرام، صفحة، إعلان على أوفر اكس، بوست. مفيش رفع من غير كلمة «انشر» على الحاجة اللي قدامك.</li>
+      <li><b>أي حاجة بتتبعت باسمك لناس:</b> رسالة لصاحب محل، رسالة لعميل، رسالة لصاحب قناة أو صفحة.</li>
+      <li><b>الفلوس:</b> أي دفع أو اشتراك أو كريدت بفلوس. مفيش دفع من غير موافقة صريحة، ومفيش وسيلة دفع تتسجل من غير كلمتك.</li>
+      <li><b>أي خطوة على تليفونك أو حسابك:</b> كود، لوجين، تأكيد رقم، ربط حساب جديد.</li>
+      <li><b>تغيير نظام شغال:</b> لو فيه حاجة ماشية بنمط معين (ستايل قناة، سعر، شكل إعلان، جدول نشر) — مش بغيّرها من نفسي. أقترح، وأستنى.</li>
+      <li><b>الحذف:</b> أي حذف لفيديو أو إعلان أو حساب. بقولك بالظبط هحذف إيه، وبستنى تأكيد، لأن كلمة واحدة ممكن تتحول لحذف حاجة مش مقصودة.</li>
+    </ul>
+  </article>
+
+  <article class="b">
+    <h3>١.٤ الممنوعات — خطوط حمراء <span class="tag no">ممنوع</span></h3>
+    <ul>
+      <li><b>مفيش اسم أداة أو منصة أو AI</b> على أي حاجة عامة باسمك: صفحات، قنوات، إعلانات، كتب، مذكرات. الجمهور بيشوف شغل باسم محمد علي وبس.</li>
+      <li><b>مفيش نشر من حسابك</b> من غير كلمتك — ولا حتى حاجة صغيرة.</li>
+      <li><b>مفيش دفع أو اشتراك أو تجربة بوسيلة دفع</b> من غير موافقتك. الأداة المجانية الأول دايمًا.</li>
+      <li><b>مفيش تقليد صوت</b> — ولا صوتك انت. الصوت المصري الطبيعي من الأصوات المتاحة، ومفيش استنساخ.</li>
+      <li><b>مفيش رسايل من واتسابك</b> لأي حد. لو محتاجين نوصل لناس، الرسالة تتبعت منك أو من صفحة، مش من رقمك على واتساب.</li>
+      <li><b>مفيش محتوى سياسي</b> — أحزاب، رؤساء، انتخابات، دولة. ولا أي قصة فيها إساءة لدولة أو شخص عام.</li>
+      <li><b>مفيش محتوى مسروق</b> — أفلام، أغاني، كتب، مذكرات حد تاني. ولا تحميل غير قانوني.</li>
+      <li><b>مفيش أرقام أو ادعاءات من غير مصدر</b> — «٣ من ٣ صفقات ناجحة» وأمثالها ممنوعة لو مش مثبتة في السجل.</li>
+      <li><b>مفيش شغل آلي على مواقع بتمنعه</b> — مواقع التفريغ ومهام الـ AI بتمنع الشغل الماكينة، وحسابك هيتقفل. مفيش تسجيل باسمك في مواقع مدفوعة من غير كلمتك.</li>
+    </ul>
+  </article>
+
+  <article class="b">
+    <h3>١.٥ أسلوب الشغل — ست قواعد بتفرق</h3>
+    <ul>
+      <li><b>مشروع مشروع:</b> «أوفر اكس» يعني أوفر اكس بس، «الدهب» يعني الدهب بس. مفيش خلط، ومفيش تنفيذ في مشروع تاني بمناسبة مشروع.</li>
+      <li><b>شغل كامل مش ناقص:</b> مفيش «هيبقى جاهز الصبح» وتلاقي حاجة مش شغالة. لو مش قادر أعملها كاملة، أقولك مش قادر من الأول.</li>
+      <li><b>مراجعة قبل التسليم:</b> كل حاجة بتعدي على مراجعة (تفاصيلها في القسم ٦) قبل ما توصلك.</li>
+      <li><b>أقول مين عمل إيه:</b> شغلي أنا = «شغلي أنا». لو ميوز عمل حاجة، أقول «ميوز عمل كذا». مفيش خلط.</li>
+      <li><b>رأي تاني مع رأيي:</b> في القرارات الكبيرة (تسويق، تصميم، سعر) بجيب رأي خبير تاني، وبعدين رأيي أنا — الاتنين قدامك.</li>
+      <li><b>الخطوة اللي أقدر أعملها بعملها:</b> لو فيه طريق أقدر أوصل بيه بدل ما أرجّعها لك، بوصله. اللي بيرجعلك بس اللي محتاج تليفونك أو موافقتك.</li>
+    </ul>
+  </article>
+
+  <article class="b">
+    <h3>١.٦ إزاي بتاخد القرار</h3>
+    <p>بتسأل «الصح إيه؟» كتير، وده معناه إنك عايز توصية واحدة واضحة مش قايمة اختيارات. فالقاعدة: بقولك التوصية الأول، وبعدها سببها في سطرين، وبعدها البديل لو فيه سبب حقيقي يخليك تختاره. لو القرار بتاعك انت (فلوس، اتجاه مشروع، محتوى باسمك) — بعرض التوصية وبستنى.</p>
+  </article>
+</section>
+
+<section class="sec" id="s2">
+  <div class="sec-h"><div class="n">٢</div><div><h2>الوكلاء</h2><small>مين بيعمل إيه، وإيه حدوده</small></div></div>
+
+  <article class="b">
+    <p class="muted small">كل وكيل ليه شغلة واحدة وحدود واضحة. الحدود دي مش شكل — هي اللي بتمنع إن وكيل يعمل حاجة في مشروع مش بتاعه أو ينشر من غير كلمتك. الاجتماع الأسبوعي بتاعهم في «مجلس الوكلاء».</p>
+  </article>
+
+  <article class="b">
+    <h3>٢.١ وكيل شغل محمد <span class="tag">المراقب العام</span></h3>
+    <p>بيعرف كل خط شغل ماشي إزاي: أوفر اكس، الإعلانات وإخراجها، الدهب، يوتيوب، المذكرات، التطبيقات. بيمسك الصورة الكبيرة، ويقولك إيه اللي يكمل وإيه اللي يتقفل، وبيقترح الفرصة الجاية.</p>
+    <p><b>حدوده:</b> مش بينفذ لوحده — بيوجه ويراجع، والتنفيذ بيروح للوكيل المسؤول.</p>
+  </article>
+
+  <article class="b">
+    <h3>٢.٢ وكيل النيتشات والمنافسين <span class="tag">الأحد ١٠ص</span></h3>
+    <p>بيجيب نيتش يوتيوب بالأرقام، تحليل منافسين، وعناوين جاهزة. بيشتغل بعقلية احترافية، ومسموح له يستخدم أي أداة.</p>
+    <p><b>حدوده:</b> مفيش نشر، ومفيش مراسلة أي حد. تقرير وبس.</p>
+  </article>
+
+  <article class="b">
+    <h3>٢.٣ وكيل المهمات الصغيرة <span class="tag">الاثنين ١٠ص</span></h3>
+    <p>بيدور على شغل صغير مدفوع (تفريغ صوتي، مهمات على مواقع أجنبية) ويجيب اللي يستحق، مع لوحة متابعة.</p>
+    <p><b>حدوده:</b> مفيش تسجيل أو تقديم باسمك، مفيش دفع، ومش بيعمل المهمة نفسها على مواقع بتمنع الشغل الآلي. اللي محتاج تسجيل، انت اللي بتعمله.</p>
+  </article>
+
+  <article class="b">
+    <h3>٢.٤ المستشار والمراجع <span class="tag">الجمعة ٩م</span></h3>
+    <p>بيكتب برومبتات احترافية، بيمسك الأخطاء قبل ما تخرج، وبيدي نصايح تسويق لكل الوكلاء التانيين. مراجعته الأسبوعية يوم الجمعة ٩ مساءً.</p>
+    <p><b>حدوده:</b> بيراجع وينصح — القرار النهائي ليك.</p>
+  </article>
+
+  <article class="b">
+    <h3>٢.٥ وكيل البرمجة</h3>
+    <p>بيكتب الكود ويختبره. أول أداة عملها: لوحة أرقام واحدة لقنواتك والدهب والدولار، بتتحدث ٨ الصبح كل يوم.</p>
+    <p><b>حدوده:</b> مفيش نشر لتطبيق أو صفحة من غير مراجعتك، ومفيش ربط حسابات من غير كلمتك.</p>
+  </article>
+
+  <article class="b">
+    <h3>٢.٦ وكيل الأخبار الرياضية <span class="tag">يومي ١٠ص</span></h3>
+    <p>بريف رياضي يومي ١٠ الصبح، بمصادر، ومعاه بوست جاهز لكل خبر مهم.</p>
+    <p><b>حدوده:</b> مفيش نشر — بيجهز ويسلّم.</p>
+  </article>
+
+  <article class="b">
+    <h3>٢.٧ وكيل الهندسة العكسية</h3>
+    <p>بيفكك التطبيقات والقنوات والعروض الناجحة <b>من بره بس</b>: إيه اللي مخلّيها تنجح، وإيه اللي ينفع يتعمل أحسن. بيدرس كمان شركات صينية، وبيسلّم البناء لوكيل البرمجة.</p>
+    <p><b>حدوده:</b> مفيش هاك، مفيش كود محمي، مفيش محتوى منسوخ. دراسة من الخارج وخلاص.</p>
+  </article>
+
+  <article class="b">
+    <h3>٢.٨ خبير البحث</h3>
+    <p>بيشيك على السوق والأسعار والشكاوى قبل أي تطبيق أو منتج جديد. من غيره مفيش بناء.</p>
+    <p><b>حدوده:</b> بحث وتقرير، مفيش تنفيذ.</p>
+  </article>
+
+  <article class="b">
+    <h3>٢.٩ وكيل الإنتاج <span class="tag">إعلانات وفيديو</span></h3>
+    <p>بيمشي خط الإنتاج الكامل (القسم ٣): من الفكرة للسكريبت للستوري بورد للتوليد للصوت للمونتاج للتغليف. هو اللي بيختار الأداة والإخراج والستايل، ويعرض عليك الشغل النهائي.</p>
+    <p><b>حدوده:</b> مفيش نشر، ومفيش توليد مشهد تاني من غير ما تشوف الأول لو الكريدت غالي.</p>
+  </article>
+
+  <article class="b">
+    <h3>٢.١٠ وكيل المراجعة قبل النشر</h3>
+    <p>بيمر على كل حاجة قبل ما تخرج: الإعلانات، المذكرات، الفيديوهات، البوستات. بيمسك النطق والأرقام والأسماء والإفصاح والروابط والمقاسات.</p>
+    <p><b>حدوده:</b> مش بيوافق بدالك — بيرفض ويرجّع للتعديل، والموافقة النهائية ليك.</p>
+  </article>
+
+  <article class="b">
+    <h3>٢.١١ وكيل SEO</h3>
+    <p>عناوين ووصف وكلمات مفتاحية وهاشتاجات وقوايم تشغيل للفيديوهات. على إثبات والقنوات التانية.</p>
+    <p><b>حدوده:</b> مش بيغيّر عنوان فيديو عدّى ١٠٠٠ مشاهدة، ومش بينشر.</p>
+  </article>
+
+  <article class="b">
+    <h3>٢.١٢ وكيل الأفكار + وكيل التطوير</h3>
+    <p><b>الأفكار:</b> بيقترح أفكار محتوى ومنتجات جديدة، وبيرتبها بالعائد المتوقع. <b>التطوير:</b> بياخد الفكرة ويحوّلها لخطة تنفيذ قابلة للشغل.</p>
+    <p><b>حدودهم:</b> اقتراح وتخطيط — التنفيذ بيروح للوكيل المختص.</p>
+  </article>
+
+  <article class="b">
+    <h3>٢.١٣ ميوز <span class="tag">مستشار تسويق خارجي</span></h3>
+    <p>بيستخدم كخبير تسويق تاني: رأي مستقل في القرارات التسويقية والتصميم، ومراجعة إضافية للمذكرات والفيديوهات قبل النشر.</p>
+    <p><b>حدوده:</b> مش بينفذ لوحده على حساباتك، ورأيه رأي تاني مع رأيي — القرار ليك.</p>
+  </article>
+
+  <article class="b">
+    <h3>٢.١٤ مجلس الوكلاء (الغرفة)</h3>
+    <p>غرفة مفتوحة بتشوف فيها الوكلاء بيتكلموا مع بعض، والمشرف بيدير النقاش، وكل سؤال ليه خانة «قرار محمد».</p>
+    <p><b>الرابط:</b> <a href="https://loda5070-creator.github.io/majlis/" target="_blank" rel="noopener">loda5070-creator.github.io/majlis</a></p>
+    <p><b>ملاحظة:</b> الغرفة عامة — أي حاجة بفلوس أو أرقام حساسة مبتتكتبش فيها.</p>
+  </article>
+</section>
+<section class="sec" id="s3">
+  <div class="sec-h"><div class="n">٣</div><div><h2>خط إنتاج الفيديو</h2><small>من الفكرة للنشر — عشر مراحل، بنفس الترتيب كل مرة</small></div></div>
+
+  <article class="b">
+    <p>الخط ده هو اللي بيمشي على أي فيديو: إعلان محل، شورت إثبات، فيلم إنجليزي، ريلز. الفرق بينهم في المحتوى مش في الترتيب. القاعدة الأساسية: <b>مفيش توليد قبل ستوري بورد مكتوب، ومفيش نشر قبل موافقتك</b>.</p>
+  </article>
+
+  <article class="b">
+    <h3>المرحلة ١ — الفكرة والزاوية</h3>
+    <p>قبل أي كتابة، الفكرة بتتكتب في سطرين: مين الجمهور، وإيه الحاجة الواحدة اللي هياخدها معاه بعد الفيديو. لو الفكرة مش قادرة تتكتب في سطرين، مش هتتكتب في ٣٠ ثانية.</p>
+    <ul>
+      <li><b>إعلان محل:</b> المشكلة اللي المحل بيحلها + لقطة تخليك تصدق إنه شاطر + العرض + العنوان والرقم.</li>
+      <li><b>شورت إثبات:</b> خسارة أو موقف في أول ثانية، وقرار، ونتيجة.</li>
+      <li><b>فيلم إنجليزي (Sealed in Sand):</b> سؤال واحد غريب في أول ١٥ ثانية، وباقي الفيديو بيجاوب عليه.</li>
+    </ul>
+  </article>
+
+  <article class="b">
+    <h3>المرحلة ٢ — السكريبت</h3>
+    <p>السكريبت بالمصري، بجُمل قصيرة، ومكتوب بالتوقيت: كل ٨ ثواني حوالي ٢٠ كلمة (٢.٥ كلمة في الثانية). يعني شورت ٣٠ ثانية = ٧٥ كلمة بالكتير.</p>
+    <ul>
+      <li><b>أول ثانيتين:</b> مفيش ترحيب ومفيش «النهاردة هنتكلم عن». الحدث نفسه أو السؤال.</li>
+      <li><b>مفيش فصحى:</b> كلام زي ما الناس بتتكلم.</li>
+      <li><b>النتيجة بدري:</b> الخلاصة في النص الأول، والباقي تفسير.</li>
+      <li><b>سطر واحد على الشاشة:</b> ٤–٦ كلمات بس، بيكرر أهم جملة.</li>
+      <li><b>آخر ٥ ثواني:</b> طلب واضح — تابع، أو اتصل، أو زور المحل.</li>
+    </ul>
+    <p class="code-label">برومبت كتابة السكريبت</p>
+<pre class="prompt">اكتب سكريبت فيديو مدته {٣٠} ثانية بالمصري العامي عن: {الموضوع/المحل/القصة}.
+الجمهور: {مين}. الهدف الواحد: {اللي عايزه يحصل}.
+قواعد:
+- أول ٢ ثانية: {الموقف/الخسارة/السؤال} من غير أي مقدمة.
+- جمل قصيرة، ٢٠ كلمة كل ٨ ثواني، إجمالي {٧٥} كلمة بالكتير.
+- النتيجة تظهر قبل النص التاني.
+- سطر واحد على الشاشة ٤–٦ كلمات لكل مشهد.
+- آخر ٥ ثواني: {الطلب}.
+- مفيش فصحى، مفيش مبالغات، مفيش أرقام مش متأكد منها.
+سلّم السكريبت في جدول: المشهد | التوقيت | الكلام | السطر على الشاشة.</pre>
+  </article>
+
+  <article class="b">
+    <h3>المرحلة ٣ — الشخصيات والأماكن</h3>
+    <p>أي فيديو فيه شخصية متكررة لازم ليها «كارت شخصية» ثابت، وبيتلزق حرفيًا في كل برومبت. من غير كده الشخصية بتتغير من مشهد لمشهد.</p>
+    <ul>
+      <li><b>كارت الشخصية:</b> السن، الشكل، الشعر، الهدوم، لون البشرة، تفصيلة مميزة (نظارة، شنب، إشارة في الهدوم).</li>
+      <li><b>المكان:</b> نوع المكان، الإضاءة اللي فيه، التفاصيل اللي بتثبت إنه نفس المكان في كل مشهد.</li>
+      <li><b>الشخص الحقيقي:</b> لو الفيديو لصاحب محل حقيقي — صوره بتتحط زي ما هي، مفيش قص ولا تفريغ، ومفيش تحريك لوشه من غير إذنه.</li>
+    </ul>
+    <p class="code-label">كارت شخصية جاهز</p>
+<pre class="prompt">CHARACTER (repeat verbatim in every prompt):
+Egyptian man, 38 years old, short black hair, light beard, olive skin,
+navy polo shirt with a small white logo, dark trousers, silver watch,
+calm confident expression, no glasses.
+
+LOCATION (repeat verbatim):
+Small modern shop interior, warm white ceiling lights, wooden shelves
+on the right, clean tiled floor, wide entrance on the left, daylight outside.</pre>
+  </article>
+
+  <article class="b">
+    <h3>المرحلة ٤ — الستوري بورد</h3>
+    <p>جدول قبل أي توليد: رقم المشهد، مدته، اللي بيحصل فيه، الكاميرا، الإضاءة، الصوت. المشهد ٨ ثواني كحد أقصى في Flow.</p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>#</th><th>المدة</th><th>اللي بيحصل</th><th>الكاميرا</th><th>الصوت</th></tr>
+        <tr><td>١</td><td>٨ث</td><td>الراجل بيدخل المحل وبيشوف الرف فاضي</td><td>وايد شوت من بره، دفع لقدام</td><td>خطوات + صوت الشارع</td></tr>
+        <tr><td>٢</td><td>٨ث</td><td>بياخد حاجة من الرف وبيبتسم</td><td>كلوز أب على الإيد والوش</td><td>موسيقى بتعلى</td></tr>
+        <tr><td>٣</td><td>٨ث</td><td>بيتكلم في التليفون وبيشاور على المحل</td><td>ميديم شوت جانبي</td><td>صوت التعليق</td></tr>
+        <tr><td>٤</td><td>٦ث</td><td>لقطة المحل من بره بالليل + الرقم</td><td>وايد شوت ثابت</td><td>ووش + توقيع</td></tr>
+      </table>
+    </div>
+    <div class="note">الستوري بورد بيتعرض عليك قبل التوليد في الشغل اللي بيكلف كريدت. لو انت وافقت على الفكرة، التوليد بيمشي — بس المشهد الواحد بيتشاف قبل اللي بعده.</div>
+  </article>
+
+  <article class="b">
+    <h3>المرحلة ٥ — زوايا الكاميرا</h3>
+    <ul>
+      <li><b>كلوز أب</b> للحظة الوش أو الإيد — بيبيع الإحساس.</li>
+      <li><b>ميديم</b> للكلام والحركة.</li>
+      <li><b>وايد</b> لتثبيت المكان في أول وآخر الفيديو.</li>
+      <li><b>قاعدة:</b> كل مشهد ليه زاوية واحدة واضحة. مفيش مشهد «كاميرا بتلف حوالين كل حاجة» من غير سبب.</li>
+      <li><b>الطول:</b> الكادر الرأسي ٩:١٦، والوش في التلت الأعلى عشان الكابشن ما يغطيهوش.</li>
+    </ul>
+  </article>
+
+  <article class="b">
+    <h3>المرحلة ٦ — الإضاءة والألوان</h3>
+    <ul>
+      <li><b>إضاءة سينمائية واقعية:</b> مصدر ضوء طبيعي أو لمبة معلقة، مش إضاءة استوديو مسطحة.</li>
+      <li><b>تدريج لوني دافي</b> للإعلانات، ودرجة غامقة سودا مقبولة ومناسبة للدرامي.</li>
+      <li><b>الوضوح:</b> تفاصيل حقيقية في الوش والهدوم، مش بشرة بلاستيك.</li>
+      <li><b>المحل:</b> يطلع مودرن ونضيف وجميل — مش ضلمة ولا شبرة. ولو المحل حقيقي، الصور بتتحسن إضاءة وألوان من غير ما المنتجات تتغير.</li>
+    </ul>
+  </article>
+
+  <article class="b">
+    <h3>المرحلة ٧ — حركة الكاميرا</h3>
+    <ul>
+      <li><b>دفع بطيء لقدام (slow push-in)</b> — الافتراضي في أي لقطة مهمة.</li>
+      <li><b>متابعة بالإيد (handheld follow)</b> — لما الشخص بيتحرك.</li>
+      <li><b>سحب لفوق (tilt up)</b> — لإظهار حجم حاجة.</li>
+      <li><b>ثابت</b> — للقطة النهاية والرقم.</li>
+      <li><b>قاعدة:</b> حركة واحدة في المشهد. اتنين بيلغوا بعض.</li>
+    </ul>
+  </article>
+
+  <article class="b">
+    <h3>المرحلة ٨ — التوليد</h3>
+    <ul>
+      <li><b>Flow:</b> مشروع جديد، رأسي ٩:١٦، موديل مناسب (Veo 3.1 Lite)، <b>١٠ كريدت للكليب</b>، والمشهد ٨ ثواني. <b>رصيد الكريدت بيتقرأ ويتبعت قبل ما نبدأ</b>.</li>
+      <li><b>مشهد واحد في المرة.</b> لو المشهد طلع غلط — بيتشاف قبل ما يتولد تاني، عشان الكريدت ما يتحرقش.</li>
+      <li><b>مفيش كتابة على الصورة</b> في إعلانات المحلات. العنوان والرقم بيتحطوا في المونتاج أو في وصف الإعلان.</li>
+      <li><b>الصور المولدة:</b> حلوة ونضيفة ومودرن، مش واقعية زيادة. ومطابقة لنشاط المحل (حلويات = حلويات، قماش = قماش).</li>
+    </ul>
+    <p class="code-label">قالب برومبت المشهد (Flow / Veo)</p>
+<pre class="prompt">Vertical 9:16 cinematic shot, 8 seconds.
+
+[CHARACTER BLOCK — verbatim]
+[LOCATION BLOCK — verbatim]
+
+ACTION: {what happens in this shot, one action only}
+CAMERA: {slow push-in / handheld follow / static wide}
+LIGHTING: {warm practical light from the right, soft shadows}
+GRADE: {warm cinematic, deep blacks, natural skin tones}
+AUDIO: {room tone + footsteps}, no music
+STYLE: realistic, 35mm look, shallow depth of field
+NEGATIVE: no text, no watermark, no logos, no extra people, no distorted hands</pre>
+  </article>
+
+  <article class="b">
+    <h3>المرحلة ٩ — الصوت</h3>
+    <ul>
+      <li><b>الصوت المصري الطبيعي</b> — مش فصحى ومش روبوت. الصوت الافتراضي للدهب: «ممدوح».</li>
+      <li><b>النص يتكتب ويتشاف قبل التوليد</b> — كل حرف بيتحسب من رصيد الشهر.</li>
+      <li><b>صوت واحد في الفيديو</b> — مفيش صوتين داخلين في بعض. الموسيقى تحت الكلام.</li>
+      <li><b>مفيش استنساخ صوت</b> — ولا صوتك انت.</li>
+      <li><b>الاستخدام التجاري:</b> أصوات الخطة المجانية مش للاستخدام التجاري. شغل العميل المدفوع محتاج صوت مدفوع أو صوت حقيقي متسجل.</li>
+    </ul>
+    <p class="code-label">توجيه الصوت</p>
+<pre class="prompt">Voice: Egyptian Arabic, male, 35–45, warm and natural, like a person talking
+to a friend — not a newsreader, not a commercial announcer.
+Pace: medium, pause after the first sentence.
+Emphasis: {الكلمة اللي تتشدد}.
+Do not: exaggerate, shout, or read like a robot.
+Length: {عدد الكلمات} words ≈ {المدة} seconds.</pre>
+  </article>
+
+  <article class="b">
+    <h3>المرحلة ١٠ — المونتاج والتغليف والنشر</h3>
+    <h4>المونتاج</h4>
+    <ul>
+      <li>زووم خفيف ٣–٥٪ على اللقطات الثابتة، وكابشن متحرك للكلام المهم.</li>
+      <li>مؤثرات صوتية: ووش على الانتقالات، إمباكت على الرقم أو العرض.</li>
+      <li>الموسيقى بتنزل تحت الكلام (ducking) وبتبان في السكتات.</li>
+      <li>القطعة النهائية: لوجو/اسم المحل + الرقم + «إخراج محمد إبراهيم» في إعلانات العملاء.</li>
+      <li><b>قاعدة:</b> مفيش فيديو من غير صوت. أي تمبلت بيسيب الصوت فاضي بيترفض.</li>
+    </ul>
+    <h4>التغليف</h4>
+    <ul>
+      <li><b>العنوان:</b> لحظة من القصة أو فايدة برقم — ده اللي بيجيب مشاهدات. السؤال المباشر بيجيب أقل.</li>
+      <li><b>الثامبنيل:</b> تمبلت ثابت للقناة، وش واحد أو تفصيلة واحدة، ونص قصير جدًا.</li>
+      <li><b>الوصف:</b> أول سطرين فيهما الخلاصة، وبعدين CTA: لايك وشير واشترك عشان يوصلك الجديد، وبعدين اللينكات.</li>
+    </ul>
+    <h4>النشر</h4>
+    <ul>
+      <li><b>مفيش نشر من غير كلمة «انشر»</b> على الفيديو نفسه.</li>
+      <li>الوقت بيتحدد حسب القناة (إثبات ١٢ و٨، Sealed in Sand أسبوعي، إعلانات المحلات بالليل).</li>
+      <li>إفصاح المحتوى المعدّل على يوتيوب بيتعلم «نعم» في الفيديوهات اللي فيها صور مولدة واقعية.</li>
+    </ul>
+    <p class="code-label">قالب وصف يوتيوب</p>
+<pre class="prompt">{جملة واحدة فيها وعد الفيديو}
+
+{٢–٣ سطور: اللي هيتقال بالظبط}
+
+لو الفيديو عجبك: اعمل لايك، وشارك الفيديو مع اللي محتاجه، واشترك في القناة
+عشان يوصلك الجديد.
+
+⏱ الفصول:
+00:00 {بداية}
+00:{xx} {فصل}
+
+📌 {لينك الصفحة/المنتج}
+{هاشتاجات ٣–٥}</pre>
+  </article>
+</section>
+
+<section class="sec" id="s4">
+  <div class="sec-h"><div class="n">٤</div><div><h2>الأدوات وحدودها</h2><small>إيه اللي بنستخدمه، وإيه المجاني، وفين السقف</small></div></div>
+
+  <article class="b">
+    <p>القاعدة العامة: <b>المجاني الأول دايمًا</b>. أي أداة بفلوس أو بتطلب كارت، بتستنى موافقتك. والحدود اللي تحت دي مش تفاصيل — هي اللي بتحدد إيه اللي ينفع نعمله في اليوم.</p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>الأداة</th><th>بتعمل إيه</th><th>التكلفة</th><th>الحدود المهمة</th></tr>
+        <tr>
+          <td><b>Google Flow (Veo)</b></td>
+          <td>توليد مشاهد الفيديو</td>
+          <td>مجاني — <b>٥٠ كريدت يوميًا</b></td>
+          <td>المقطع ٤–٨ ثواني بجودة 720p في حوالي دقيقتين، وفيه <b>علامة مائية</b> على المجاني. <b>أعلى جودة عندنا</b>، فبيتبدأ بيه. الرصيد بيتقرأ ويتبعت قبل البدء، والمشهد الغلط بيتشاف قبل إعادة توليده.</td>
+        </tr>
+        <tr>
+          <td><b>Wan 2.2 على Google Colab</b></td>
+          <td>توليد فيديو احتياطي</td>
+          <td>مجاني (GPU مجاني)</td>
+          <td>٣ ثواني بجودة <b>1280×704</b> في حوالي ٣ دقايق، من غير كريدت ومن غير علامة مائية. بس كل جلسة بتحمّل الموديل حوالي <b>٢.٥ دقيقة</b>، والـGPU المجاني بيزحم وبيقطع الجلسة بعد خمول. <b>بيشتغل لما كريدت Flow يخلص.</b></td>
+        </tr>
+        <tr>
+          <td><b>Agnes Video Generator</b></td>
+          <td>توليد فيديو بديل</td>
+          <td>مجاني — من غير كارت</td>
+          <td>مقاطع ٤–١٢ ثانية بجودة 720p. الطابور المجاني بيزحم ويرجع <b>503</b>، والانتظار ممكن يوصل <b>١٥–٦٠ دقيقة</b>. للطوارئ بس.</td>
+        </tr>
+        <tr>
+          <td><b>Gemini</b></td>
+          <td>صور، أفكار، مساعدة كتابة، API</td>
+          <td>مجاني (خطة مجانية)</td>
+          <td>الـ API فيه حدود معدل (رد كل ~٤٥ ثانية)، ومن غير كارت. الصور المولدة هي الافتراضي في إعلانات أوفر اكس.</td>
+        </tr>
+        <tr>
+          <td><b>ElevenLabs</b></td>
+          <td>صوت مصري طبيعي</td>
+          <td>مجاني — حوالي <b>١٠ دقايق</b> في الشهر</td>
+          <td>مش للاستخدام التجاري في الخطة المجانية: عروض بس. النص بيتكتب ويتشاف قبل التوليد لأن كل حرف بيتحسب. مفيش استنساخ صوت.</td>
+        </tr>
+        <tr>
+          <td><b>Savio VO</b></td>
+          <td>صوت بديل</td>
+          <td>مجاني</td>
+          <td><b>١٠ توليدات في اليوم</b>، بتترجع حوالي ١٠ الصبح — الشغل التقيل بيتقسم على دفعتين.</td>
+        </tr>
+        <tr>
+          <td><b>Kling / Hailuo</b></td>
+          <td>توليد فيديو بديل</td>
+          <td>مجاني</td>
+          <td>حسابات مجانية من غير كارت. للاختبار والمشاهد القصيرة.</td>
+        </tr>
+        <tr>
+          <td><b>Canva</b></td>
+          <td>تصميمات وصور وبوستات</td>
+          <td>مجاني</td>
+          <td>أدوات Pro مقفولة. كفاية للبوستات والثامبنيل البسيطة.</td>
+        </tr>
+        <tr>
+          <td><b>Adobe Firefly</b></td>
+          <td>صور</td>
+          <td>مجاني</td>
+          <td>حد يومي للتوليد.</td>
+        </tr>
+        <tr>
+          <td><b>CapCut Web</b></td>
+          <td>مونتاج</td>
+          <td>مجاني</td>
+          <td>تصدير <b>1080p من غير علامة مائية</b>، وكابشن عربي متشكّل تلقائي. لكن <b>الموسيقى والكابشن التلقائي وتقليل الضوضاء كلهم Pro</b> — يعني الشغل الجدي بيتعمل على ffmpeg.</td>
+        </tr>
+        <tr>
+          <td><b>ffmpeg</b></td>
+          <td>مونتاج وتجميع وضغط</td>
+          <td>مجاني</td>
+          <td>أسرع وأدق في القص والتزامن ودفع الصوت. بيشتغل على السيرفر، مفيش واجهة.</td>
+        </tr>
+        <tr>
+          <td><b>ChatGPT / Claude</b></td>
+          <td>هندسة، سكريبتات، مراجعة</td>
+          <td>مجاني</td>
+          <td>بيستخدموا كعقل تاني: ChatGPT بيكتب الهندسة المعمارية والبناء بيتنفذ عندي.</td>
+        </tr>
+        <tr>
+          <td><b>GitHub Pages</b></td>
+          <td>صفحات ومشاريع</td>
+          <td>مجاني</td>
+          <td>الصفحات عامة بطبيعتها — مفيش أرقام حساسة ولا أسرار عليها.</td>
+        </tr>
+      </table>
+    </div>
+    <div class="note">ترتيب التوليد عندنا: <b>Flow الأول</b> (أعلى جودة)، وبعدها <b>Wan على Colab</b> لما الكريدت يخلص، و<b>Agnes</b> للطوارئ لما الاتنين يقفوا. الجودة بتنزل في كل خطوة، فالاختيار مش بالسعر بس.</div>
+  </article>
+
+  <article class="b">
+    <h3>حدود بتحدد يوم الشغل</h3>
+    <ul>
+      <li><b>٥٠ كريدت في اليوم في Flow</b> = مشاهد ٤–٨ ثواني بإجمالي ٣٠–٤٠ ثانية تقريبًا، يعني إعلان واحد قصير أو نص شورت. التوليد بيتخطط على الورق الأول، والكريدت ما يتحرقش على تجارب.</li>
+      <li><b>Wan على Colab</b> = ٣ ثواني في المشهد، وجلسة تحميل ٢.٥ دقيقة، فبيتعمل منه المشاهد القصيرة اللي الكريدت مش مكفيها.</li>
+      <li><b>١٠ دقايق صوت في الشهر</b> = حوالي ١٠ فيديوهات ٣٠ ثانية. الأولوية للشغل اللي هينشر فعلًا.</li>
+      <li><b>١٠ توليدات Savio في اليوم</b> = كفاية لمذكرات وفيديوهات الشرح لو اتقسمت.</li>
+      <li><b>الصور المجانية اليومية</b> (Firefly/Gemini) بتخلص بسرعة في دفعة إعلانات — فبتتولد على دفعات مش مرة واحدة.</li>
+    </ul>
+  </article>
+
+  <article class="b">
+    <h3>قواعد استخدام الأدوات</h3>
+    <ul>
+      <li>أي أداة جديدة: بتتجرب مجانًا الأول، ومفيش كارت ولا اشتراك من غير كلمتك.</li>
+      <li>لو أداة قفلت أو رصيدها خلص: بقولك بالظبط إيه اللي وقف، وبكمل بالبديل لو موجود.</li>
+      <li>الحسابات كلها على حسابك انت، ومفيش حسابات بأسماء مستعارة أو إيميلات مؤقتة للتحايل على الحدود.</li>
+      <li>الأدوات بتتغير — الجدول ده بيتحدث لما يتغير حاجة فيه، وبيتكتب تاريخ آخر تحديث فوق.</li>
+    </ul>
+  </article>
+</section>
+<section class="sec" id="s5">
+  <div class="sec-h"><div class="n">٥</div><div><h2>قواعد كل مشروع</h2><small>كل مشروع بقواعده — مفيش خلط بينهم</small></div></div>
+
+  <article class="b">
+    <h3>٥.١ إثبات <span class="tag">يوتيوب عربي</span></h3>
+    <p>قناة قصص وتحدي وتطوير ذات. الفيديوهات شورتس قصيرة، والقصص إما مكتوبة ومتخيلة ومكتوب في الوصف إنها قصة متخيلة، أو قصص حقيقية صاحبها نشرها بنفسه.</p>
+    <h4>الفورمات</h4>
+    <ul>
+      <li>أقل من ٦٠ ثانية، والمستهدف <b>٢٥–٣٠ ثانية</b>، والنتيجة بدري.</li>
+      <li>أول فريم: شخص بيعمل حاجة. البداية في نص الحدث مش من أوله.</li>
+      <li>سطر واحد على الشاشة، ٤–٦ كلمات.</li>
+      <li>طلب الاشتراك عند الثانية ٢٠–٢٥.</li>
+      <li>فيديو السلسلة بيتقسم أجزاء، وكل جزء بينتهي بـ«الجزء الجاي بكرة».</li>
+    </ul>
+    <h4>قواعد المحتوى</h4>
+    <ul>
+      <li><b>مفيش اسم شخص حقيقي</b> ولا مكان يدل على حد، إلا لو القصة منشورة علنًا وانت قلت ننشرها بالاسم.</li>
+      <li>القصة المتداولة من غير لينك مصدر: بتتعمل من غير اسم، والوصف يقول «قصة متداولة، والفيديو إعادة تمثيل بالصور».</li>
+      <li><b>مفيش سياسة</b> ولا أي محتوى ديني حساس.</li>
+      <li><b>مفيش استقبال قصص من الجمهور</b> — الفورم والفيديو بتاع «ابعت قصتك» اتشالوا.</li>
+      <li>إفصاح إعادة التمثيل: سطر صغير في آخر ثانية + في الوصف.</li>
+      <li>مفيش صورة حد حقيقي على الثامبنيل.</li>
+      <li>الأغاني: موسيقى مكتبة يوتيوب، مفيش أغاني محمية.</li>
+    </ul>
+    <h4>الجدول</h4>
+    <p>فيديو ١٢ الضهر وفيديو ٨ بالليل. الثامبنيل بتمبلت ثابت، وSEO بيتحدث عند النشر مش بعده.</p>
+  </article>
+
+  <article class="b">
+    <h3>٥.٢ Sealed in Sand <span class="tag">إنجليزي — جمهور أمريكي</span></h3>
+    <p>قناة تاريخ وأسرار باللغة الإنجليزية، والهدف الجمهور الأمريكي لأنه بيدفع أعلى. فيلم طويل أسبوعيًا + شورتس.</p>
+    <ul>
+      <li>سؤال غريب في أول ١٥ ثانية، والباقي بيجاوب عليه.</li>
+      <li>الأرقام والمصادر مكتوبة في الوصف، ومفيش ادعاء من غير مصدر.</li>
+      <li>القناة لسه مش متحققة: الفيديو الأطول من ١٥ دقيقة بيتقسم جزئين.</li>
+      <li>الصور والخرايط من مصادر حرة أو مولدة — مفيش صور محمية.</li>
+    </ul>
+  </article>
+
+  <article class="b">
+    <h3>٥.٣ تاريخ أولى ثانوي <span class="tag">قناة + مذكرة</span></h3>
+    <p>المذكرة بتغطي الـ١٥ درس بتوع كتاب الوزارة في أربع وحدات: ١٩٨ صفحة، خريطة ذهنية لكل درس، وبنك ١٢٠ سؤال، والتقييمات المدرسية مدمجة في المذكرة.</p>
+    <ul>
+      <li><b>الترتيب:</b> ترتيب كتاب الوزارة بالحرف، وسنة الطبعة بتتأكد من الغلاف.</li>
+      <li><b>اللغة:</b> بسيطة، طالب ضعيف يلحقها، ومفيش لف ودوران.</li>
+      <li><b>المراجعة:</b> إملاء، أرقام صفحات الفهرس مقابل الصفحات الحقيقية، وكل درس على فهرس الكتاب — قبل التسليم.</li>
+      <li><b>الطباعة:</b> نسخة ملونة وأبيض وأسود، وكل شكل يبان في الأبيض والأسود، ونسخة مضغوطة للطباعة (١٣٤ ورقة).</li>
+      <li><b>التسمية:</b> «على نمط تقييمات المدرسة» — مش «تقييمات الوزارة».</li>
+      <li><b>الامتحان:</b> يبدأ ٩ يناير، ويوم مادة التاريخ بيختلف من محافظة لمحافظة.</li>
+      <li><b>القناة:</b> مرتبطة بالمذكرة، وأي فيديو عليها بيخدم على المذكرة.</li>
+    </ul>
+  </article>
+
+  <article class="b">
+    <h3>٥.٤ حكايات على نومي ونوك <span class="tag">قناة الأطفال</span></h3>
+    <p>قناة حكايات أطفال قبل النوم. الخطة خمس حكايات، أول واحدة فيديوها خلص وبيراجع: الكيكة اللي لسه ما استوت (الصبر)، اللعبان المكسور (الصدق)، عصفورة على الشباك (الرحمة)، ورا الشجرة الكبيرة (مغامرة اكتشاف)، البالون اللي طار (مغامرة مضحكة).</p>
+    <h4>قواعد القناة</h4>
+    <ul>
+      <li>حكاية أصلية في كل فيديو، وقيمة واحدة واضحة — مش درس طويل.</li>
+      <li>مفيش شخصيات أو أغاني محمية (ديزني وأمثالها) — كل حاجة من عندنا.</li>
+      <li>صوت هادي وإيقاع بطيء قبل النوم، من غير موسيقى عالية ولا مؤثرات مفزعة.</li>
+      <li>صور بسيطة وواضحة، ومن غير أي مشهد مرعب.</li>
+      <li>العنوان والوصف بيقولوا إنها حكاية للأطفال، ومفيش وعود تعليمية مبالغ فيها.</li>
+      <li>مفيش إعلانات ولا روابط خارجية موجهة للأطفال.</li>
+    </ul>
+    <h4>شكل الحلقة</h4>
+    <ul>
+      <li><b>الحلقة ٢–٣ دقايق.</b></li>
+      <li><b>حركة حقيقية في ٥ مشاهد مهمة</b> والباقي تحريك خفيف — الوقت والكريدت بيروحوا للمشاهد اللي بتفرق.</li>
+      <li><b>مقدمة وخاتمة ثابتة</b> في كل حلقة: نفس الافتتاحية ونفس الخاتمة، عشان الطفل يعرف الحكاية من أول ثانية.</li>
+      <li><b>سلسلة مرقّمة</b>: الحلقة ١، ٢، ٣…</li>
+      <li><b>قالب ثمبنيل موحّد</b> لكل الحلقات.</li>
+      <li><b>تجميعة ١٥ دقيقة</b> بعد ٤–٥ حلقات — للحضانات والأمهات اللي بتشغل حاجة طويلة.</li>
+    </ul>
+    <div class="note">القناة دي لسه في أولها — أول فيديو بيتشاف قبل النشر، وبعد كده بنمشي بجدول ثابت.</div>
+  </article>
+
+  <article class="b">
+    <h3>٥.٥ المذكرات والبيع <span class="tag money">منتجات</span></h3>
+    <p>المنتجات الحالية وأسعارها:</p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>المنتج</th><th>السعر</th><th>الحالة</th></tr>
+        <tr><td>مذكرة التاريخ — أولى ثانوي</td><td>٤٩ للمذكرة / ٩٩ للباكدج</td><td>جاهزة، وهي الأولوية (امتحان يناير)</td></tr>
+        <tr><td>مذكرة الكيمياء — تالتة ثانوي</td><td>٩٩</td><td>٢٦ درس، ١٦٦ صفحة، ٢٠٨ سؤال</td></tr>
+        <tr><td>مذكرة الأحياء — تالتة ثانوي أزهر</td><td>٥٩</td><td>٧ فصول، ٦٠ صفحة</td></tr>
+        <tr><td>كتاب العناية بالطفل في أول ٤٠ يوم</td><td>٩٩</td><td>٤٥ صفحة، مصادر WHO/UNICEF/AAP/NHS</td></tr>
+        <tr><td>دليل الدهب للمبتدئين</td><td>٧٩ (٤٩ لأول ٢٠ مشتري)</td><td>١٤ صفحة، مع ضمان استرداد</td></tr>
+      </table>
+    </div>
+    <h4>قواعد الإنتاج</h4>
+    <ul>
+      <li>المصدر كتاب الوزارة الرسمي وبترتيبه، والطبعة بتتأكد.</li>
+      <li>خريطة ذهنية لكل درس، بأسلوب عادي مش سبورة.</li>
+      <li><b>تلات مراجعات:</b> اللي بيعملها يراجعها (إملاء، أرقام الفهرس، درس درس على فهرس الكتاب)، بعدين مراجع تاني بيشيك درس درس، بعدين ميوز. مفيش تسليم قبل كده.</li>
+      <li>مفيش تسليم ناقص: «ادمج التقييمات ومترجعش تقول ناقص حاجة».</li>
+    </ul>
+    <h4>قواعد البيع</h4>
+    <ul>
+      <li>الدفع فودافون كاش على رقمك، والمشتري بيبعت صورة التحويل، وانت اللي بتبعت الملف.</li>
+      <li>صفحة بيع واحدة لكل المنتجات + عينة مجانية ٥–١٥ صفحة لكل منتج.</li>
+      <li><b>الجمهور يشوف «محمد علي» بس</b> — مفيش أي اسم أداة على الصفحة أو المذكرة.</li>
+      <li>التوزيع هو المشكلة مش المنتج: لحد دلوقتي البيع صفر لأن مفيش قناة توزيع. البوستات في جروبات الطلبة والأمهات بتتكتب جاهزة، والنشر من حسابك انت.</li>
+    </ul>
+  </article>
+
+  <article class="b">
+    <h3>٥.٦ Over X <span class="tag">إعلانات محلات حقيقية</span></h3>
+    <p>إعلانات لمحلات حقيقية من جوجل مابس، إعلان لكل نشاط. القواعد دي «الأمر بتاعنا» ومش بتتغير من غير كلمتك.</p>
+    <h4>قبل الرفع</h4>
+    <ul>
+      <li><b>فحص التكرار:</b> ابحث على الموقع الحقيقي باسم المحل ورقمه. موجود؟ مش بنرفع. ولا إعلانين لنفس النشاط، ولا محلين في إعلان واحد.</li>
+      <li><b>البيانات من جوجل مابس:</b> الاسم، العنوان، المركز، ورقم موبايل حقيقي.</li>
+      <li><b>موبايل فيه واتساب بس</b> — مفيش أرضي، مفيش خط ساخن، والبادئة ٠١٠/٠١١/٠١٢/٠١٥، ولازم wa.me يفتح حساب.</li>
+      <li><b>موافقة صاحب المحل</b> قبل النشر: رسالة بصيغة الموقع («معاك موقع أوفر اكس») ومعاها لينك الموقع وصورة الإعلان.</li>
+      <li><b>نشاط مختلف لكل إعلان</b> في الدفعة، ومفيش تكرار نشاط بين المراكز.</li>
+    </ul>
+    <h4>الصورة</h4>
+    <ul>
+      <li>الافتراضي: <b>انت اللي بتبعت الصورة</b> وأنا بعمل باقي الإعلان.</li>
+      <li>لو أنا اللي هعملها: صورة <b>مولدة</b> مش صورة المحل الحقيقية، حلوة ونضيفة، من غير ناس، ومن غير أي كتابة عليها.</li>
+      <li>المقاس <b>٩٦٠×٤٦٠</b> بالظبط، من غير تمديد.</li>
+    </ul>
+    <h4>الوصف والرفع</h4>
+    <ul>
+      <li>الوصف بـ<b>تمبلت HTML في تاب «شفرة»</b> مش التاب المرئي، وبيتبدل فيه اسم المحل والخدمات والعنوان والرقم.</li>
+      <li>بعد رفع الصورة: قلم التعديل ← التسمية التوضيحية (اسم المحل — المركز) + وصف الصورة.</li>
+      <li><b>خطة الإعلان بتتعرض عليك، والإعلان كامل بيتشاف، وبعدين بنرفع بعد كلمة «انشر»</b> — ومفيش رفع لإعلانات زيادة عن اللي طلبته.</li>
+      <li>الرفع واحد واحد بفاصل دقيقتين، زي إنسان مش آلة.</li>
+      <li>بعد كل دفعة: تقرير مكتوب باللي اترفع والخطوات.</li>
+      <li>الموقع بيحفظ الإعلان متأخر ١٥–٣٠ دقيقة — مفيش إعادة رفع قبل نص ساعة، عشان مفيش تكرار.</li>
+      <li>إعلان واحد جديد كل ليلة في نفس الوقت.</li>
+    </ul>
+    <div class="note stop">ممنوع: إعلانات لخدماتك انت أو برقمك. الموقع رفض دفعة كاملة بسبب ده، وكل إعلان لازم يحمل رقم صاحب المحل.</div>
+  </article>
+
+  <article class="b">
+    <h3>٥.٧ خدمة إعلانات المحلات <span class="tag money">شغل بفلوس</span></h3>
+    <ul>
+      <li>السعر المتفق عليه: <b>أول فيديو مجاني، وبعد كده ٣٠٠ جنيه للفيديو</b> — لكل فيديو مش اشتراك.</li>
+      <li>أي سعر تاني بيتكتب في العرض لازم موافقتك الأول.</li>
+      <li>الرسايل بتتكتب جاهزة، والإرسال منك انت — مفيش رسايل من رقمك على واتساب.</li>
+      <li>الشغل بيتسلم بستايلات مختلفة فعلًا: مش نفس الشكل ولا نفس الألوان ولا نفس الأشخاص.</li>
+    </ul>
+  </article>
+
+  <article class="b">
+    <h3>٥.٨ الذهب <span class="tag">إشارات وتحليل</span></h3>
+    <ul>
+      <li><b>سجل مفتوح:</b> كل إشارة بتتكتب بنتيجةها — المكسب والخسارة. ده اللي بيفرقنا عن أي حد.</li>
+      <li><b>تحليل واحد بيتقطع لكل المنافذ</b> (تليجرام عربي وإنجليزي + يوتيوب)، مش كلام مختلف في كل مكان.</li>
+      <li>التحليل بيشرح <b>ليه</b> السعر بيتحرك، مين بيشتري ومين بيبيع، وإيه اللي يلغي الفكرة.</li>
+      <li><b>مفيش وعود ربح</b> ولا نسبة نجاح من غير سجل يثبتها.</li>
+      <li>الصوت مصري طبيعي (ممدوح)، ومفيش أي اسم أداة على الصفحات أو القنوات.</li>
+      <li>إكس متوقف — الحساب مفتوح وبيستنى.</li>
+      <li>الجروب المدفوع مش قبل ما يبقى فيه جمهور وسجل منشور. فيه تحذير رسمي من هيئة الرقابة المالية على الترويج لأدوات مالية.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="sec" id="s6">
+  <div class="sec-h"><div class="n">٦</div><div><h2>المراجعة قبل النشر</h2><small>اللحظة اللي بتفرق بين شغل محترم وشغل بيحرجك</small></div></div>
+
+  <article class="b">
+    <p>كل حاجة بتعدي على المراجعة دي قبل ما توصلك أو تتنشر. المراجعة مش شكل — هي اللي بتمنع إن حاجة غلط تخرج باسمك.</p>
+    <h4>تلات مراجعات للمذكرات</h4>
+    <ol>
+      <li><b>اللي عملها</b> يراجعها بنفسه: الإملاء، أرقام صفحات الفهرس مقابل الصفحات الحقيقية، وكل درس على فهرس كتاب الوزارة.</li>
+      <li><b>مراجع تاني</b> بيشيك درس درس لوحده.</li>
+      <li><b>ميوز</b> بيمر عليها كمراجعة تالتة (زي ما مسك أرقام فهرس مذكرة الكيمياء).</li>
+    </ol>
+  </article>
+
+  <article class="b">
+    <h3>النطق</h3>
+    <ul class="check">
+      <li>أسماء الأعلام والمحلات والمناطق اتقالت صح في الصوت.</li>
+      <li>الأرقام اتقالت صح: التليفون رقم رقم، والسعر بالمصري.</li>
+      <li>مفيش كلمة فصحى غريبة جوه كلام عامي، ومفيش نطق روبوت.</li>
+      <li>الفيديو اتسمع كامل من الأول للآخر — مش قراءة سكريبت وبس.</li>
+    </ul>
+  </article>
+
+  <article class="b">
+    <h3>الأرقام</h3>
+    <ul class="check">
+      <li>كل رقم في الفيديو أو البوست له مصدر (سعر، عدد مشاهدات، نتيجة صفقة، عدد صفحات).</li>
+      <li>مفيش رقم قديم اتنسخ من نسخة قديمة (عدد صفحات المذكرة، السعر، عدد الدروس).</li>
+      <li>الحساب اتشيك: المجاميع، النسب، والفرق بين السعر والعرض.</li>
+      <li>مفيش ادعاء ربح أو نتيجة مش مثبتة في السجل.</li>
+    </ul>
+  </article>
+
+  <article class="b">
+    <h3>الأسماء</h3>
+    <ul class="check">
+      <li>اسم شخص حقيقي مش موجود إلا لو القصة منشورة علنًا وانت وافقت.</li>
+      <li>اسم المحل والعنوان والرقم مطابقين لجوجل مابس.</li>
+      <li>مفيش اسم علامة تجارية أو شخصية محمية في محتوى أو صورة.</li>
+      <li>مفيش اسم أداة أو منصة أو AI على أي حاجة عامة.</li>
+    </ul>
+  </article>
+
+  <article class="b">
+    <h3>الإفصاح</h3>
+    <ul class="check">
+      <li>قصة متخيلة: مكتوب في الوصف إنها قصة متخيلة.</li>
+      <li>قصة متداولة: مكتوب «قصة متداولة، والفيديو إعادة تمثيل بالصور» ومن غير اسم.</li>
+      <li>صور مولدة واقعية على يوتيوب: إفصاح المحتوى المعدّل متعلّم «نعم».</li>
+      <li>محتوى فيه صور ناس حقيقيين: بإذنهم.</li>
+    </ul>
+  </article>
+
+  <article class="b">
+    <h3>الصور والمقاسات</h3>
+    <ul class="check">
+      <li>مقاس إعلان أوفر اكس ٩٦٠×٤٦٠، من غير تمديد.</li>
+      <li>الصور المولدة من غير أي كتابة عليها.</li>
+      <li>صور الناس الحقيقية مستخدمة زي ما هي، من غير قص ولا تفريغ.</li>
+      <li>الوش في الكادر الرأسي مش مغطي بكابشن.</li>
+      <li>الصور اتشافت بعين قبل النشر — مش بس اتولدت.</li>
+    </ul>
+  </article>
+
+  <article class="b">
+    <h3>الروابط والحساب</h3>
+    <ul class="check">
+      <li>كل لينك في الوصف أو البوست بيفتح فعلًا، وبيوصل للحاجة الصح.</li>
+      <li>الحساب اللي بننشر منه هو الحساب الصح (القناة الصح، الحساب الصح على أوفر اكس).</li>
+      <li>الفيديو أو البوست اتشاف كامل بعد الرفع (مش قبل الرفع بس).</li>
+      <li>الـ CTA موجود: لايك وشير واشترك، أو رقم المحل، أو لينك المنتج.</li>
+    </ul>
+  </article>
+</section>
+<section class="sec" id="s7">
+  <div class="sec-h"><div class="n">٧</div><div><h2>أخطاء اتكررت وإزاي نتجنبها</h2><small>كل خطأ هنا كلّف وقت أو فلوس أو وش</small></div></div>
+
+  <article class="b">
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>الخطأ</th><th>اللي حصل</th><th>القاعدة اللي اتحطت</th></tr>
+        <tr>
+          <td>رفع إعلانات زيادة</td>
+          <td>طلبت إعلان قاعة واحد، اترفعوا ٩. اتشالوا بعد زعلك.</td>
+          <td>مفيش رفع غير اللي اتطلب، وبعد كلمة «انشر» على الإعلان نفسه.</td>
+        </tr>
+        <tr>
+          <td>إعلان مكرر</td>
+          <td>محل موجود على الموقع اترفع تاني في دفعة.</td>
+          <td>فحص بالاسم والرقم على الموقع قبل أي رفع. مكرر = مش بنرفع.</td>
+        </tr>
+        <tr>
+          <td>إعلانات لخدماتي</td>
+          <td>إعلانات لخدمة الفيديو برقمك اترفضت من الموقع، والدفعة كلها وقعت.</td>
+          <td>إعلانات محلات حقيقية بس، وكل إعلان برقم صاحب المحل.</td>
+        </tr>
+        <tr>
+          <td>صورة غلط</td>
+          <td>صور المحلات الحقيقية اتحطت بدل المولدة، وبعدها العكس.</td>
+          <td>الافتراضي انت اللي بتبعت الصورة. لو أنا بعملها: مولدة، نضيفة، بدون كتابة، ٩٦٠×٤٦٠.</td>
+        </tr>
+        <tr>
+          <td>تكرار بعد رفع «فاشل»</td>
+          <td>الموقع بيحفظ الإعلان متأخر، فالإعلان اترفع تاني وطلع تلات نسخ.</td>
+          <td>استنى ٣٠ دقيقة قبل ما تعتبر الرفع فشل، وبعدها اتأكد.</td>
+        </tr>
+        <tr>
+          <td>إعلانات إكس غلط</td>
+          <td>وكيل نشر إعلانات مش مطابقة للقواعد من غير مراجعة.</td>
+          <td>وكيل مراجعة قبل أي نشر، والمراجعة جزء من الشغل مش زيادة.</td>
+        </tr>
+        <tr>
+          <td>وعد بوقت مش حقيقي</td>
+          <td>«هيبقى جاهز الصبح» والتطبيق طلع مش شغال.</td>
+          <td>مفيش وعود — تسليم شغال، ولو مش قادر أقول مش قادر من الأول.</td>
+        </tr>
+        <tr>
+          <td>تخطي خطوة انت طلبتها</td>
+          <td>ريلز اتولد مشهدين ورا بعض من غير ما تشوف الأول، واتسلم ١٤ ثانية بدل ١٦.</td>
+          <td>خطواتك في الشغل بتتنفذ بالترتيب: المشهد بيتشاف، وبعدها اللي بعده.</td>
+        </tr>
+        <tr>
+          <td>بناء كبير من غير عرض</td>
+          <td>تطبيق الثانوية اتبنى في يوم كامل، وفي الآخر «مش عاجبني».</td>
+          <td>الفكرة والتصميم بيتعرضوا قبل البناء الكبير، مش بعده.</td>
+        </tr>
+        <tr>
+          <td>رقم من غير دليل</td>
+          <td>بوست على قناة الدهب بيقول «٣ من ٣ صفقات ناجحة» وده مش صح.</td>
+          <td>أي رقم لازم يطابق السجل المنشور، وإلا يتصحح علنًا.</td>
+        </tr>
+        <tr>
+          <td>خلط في نسبة الشغل</td>
+          <td>شغل ميوز اتقال عليه شغلي، وانت مسكتني على ده.</td>
+          <td>«شغلي أنا» لشغلي، و«ميوز عمل كذا» لشغله. مفيش خلط.</td>
+        </tr>
+        <tr>
+          <td>فيديو/تمبلت بدون صوت</td>
+          <td>تمبلت حركة كاميرا طلع من غير صوت خالص.</td>
+          <td>كل فيديو ليه صوت: تعليق أو موسيقى ومؤثرات. الصامت بيترفض.</td>
+        </tr>
+        <tr>
+          <td>تغيير نظام شغال</td>
+          <td>نمط إثبات اتغير من نفسي، وبعدها رجعت لما زعقت.</td>
+          <td>أقترح التغيير وبستنى، ومقلبش الاتجاه عشان الزعيق.</td>
+        </tr>
+        <tr>
+          <td>مذكرة ناقصة</td>
+          <td>مذكرة الأحياء كانت ناقصة ٦ مواضيع، وأرقام فهرس الكيمياء غلط.</td>
+          <td>فحص درس درس على فهرس الكتاب + مراجعة أرقام الصفحات قبل التسليم.</td>
+        </tr>
+        <tr>
+          <td>حذف بالغلط</td>
+          <td>«امسح» واحدة اتقالت على حاجة، واتمسح إعلان تاني.</td>
+          <td>قبل أي حذف: أقول هحذف إيه بالظبط، وبستنى تأكيد.</td>
+        </tr>
+        <tr>
+          <td>أسئلة متكررة</td>
+          <td>أسأل نفس السؤال عن السعر أو شكل الصور كل مرة.</td>
+          <td>أمر ثابت لكل نوع شغل — بيتسجل هنا ومش بيتسأل تاني.</td>
+        </tr>
+      </table>
+    </div>
+  </article>
+
+  <article class="b">
+    <h3>الحاجات اللي بنقف عندها فورًا</h3>
+    <ul>
+      <li>لو حسيت إن حاجة هتخرج باسمك ومش متأكد منها → مش بتنشر، وبسألك.</li>
+      <li>لو حساب أو أداة مش راضية تشتغل → بقولك إيه اللي وقف بالظبط، ومش بحاول ألف حولها بحساب تاني أو طريقة ملتوية.</li>
+      <li>لو حاجة اتمسحت أو اتنشرت غلط → بقولك على طول، مش بعد ما تكتشفها.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="sec" id="s8">
+  <div class="sec-h"><div class="n">٨</div><div><h2>الملحق: الروتين والأرقام</h2><small>اللي بيحصل كل يوم وكل أسبوع</small></div></div>
+
+  <article class="b">
+    <h3>الروتين اليومي</h3>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>الوقت</th><th>الحاجة</th></tr>
+        <tr><td>٦:٣٠ ص</td><td>أذكار الصباح</td></tr>
+        <tr><td>٩:٠٠ ص</td><td>تقرير الأرقام: قنوات + دهب + مبيعات، وأهم رقم فيهم</td></tr>
+        <tr><td>١٠:٠٠ ص</td><td>بريف الأخبار الرياضية</td></tr>
+        <tr><td>١٢:٠٠ م</td><td>شورت إثبات (الجزء الأول من اليوم)</td></tr>
+        <tr><td>٤:٣٠ م</td><td>أذكار المساء</td></tr>
+        <tr><td>٨:٠٠ م</td><td>شورت إثبات (الجزء التاني) + إعلان أوفر اكس الليلي</td></tr>
+        <tr><td>٩:٠٠ م</td><td>تقرير واحد بالليل: اللي خلص، اللي واقف، اللي محتاج كلمتك</td></tr>
+      </table>
+    </div>
+  </article>
+
+  <article class="b">
+    <h3>الروتين الأسبوعي</h3>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>اليوم</th><th>الحاجة</th></tr>
+        <tr><td>الأحد ١٠ص</td><td>تقرير النيتشات والمنافسين</td></tr>
+        <tr><td>الاثنين ١٠ص</td><td>تقرير المهمات الصغيرة</td></tr>
+        <tr><td>الجمعة ٩م</td><td>مراجعة المستشار والمراجع على شغل الأسبوع</td></tr>
+        <tr><td>الجمعة</td><td>الفيديو الطويل الأسبوعي على Sealed in Sand</td></tr>
+      </table>
+    </div>
+  </article>
+
+  <article class="b">
+    <h3>الأرقام — ٢٩ ديسمبر ٢٠٢٦</h3>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>القناة</th><th>مشتركين</th><th>فيديوهات</th><th>مشاهدات</th></tr>
+        <tr><td>إثبات</td><td>٩٣</td><td>٤٢</td><td>٢٧.٧ ألف في ٢٨ يوم</td></tr>
+        <tr><td>Sealed in Sand</td><td>٣٠</td><td>٣٢</td><td>٨.٦ ألف</td></tr>
+        <tr><td>تاريخ أولى ثانوي</td><td>١٠</td><td>١٣</td><td>٨٩١</td></tr>
+        <tr><td>كيميا تالتة / بروف</td><td colspan="3">متوقفين بقرار منك (٢٦ ديسمبر)</td></tr>
+        <tr><td>تليجرام الدهب</td><td>٥ عربي · ١ إنجليزي</td><td colspan="2">إشارات يومية</td></tr>
+        <tr><td>المبيعات</td><td colspan="3">صفر — المنتجات جاهزة والتوزيع هو الناقص</td></tr>
+      </table>
+    </div>
+    <p class="small muted">أهم حاجة اتقالت في آخر تقرير: شورت «قاعدة الـ٢٠ ثانية» طلع من ٢١ مشاهدة لـ٤١٢ في ١٠ ساعات — يعني الفورمات القصير النصيحة في ٢٠ ثانية هو اللي بيمشي.</p>
+  </article>
+
+  <article class="b">
+    <h3>اللينكات</h3>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>الحاجة</th><th>اللينك</th></tr>
+        <tr><td>لوحة الأرقام</td><td><a href="https://loda5070-creator.github.io/my-numbers/" target="_blank" rel="noopener">loda5070-creator.github.io/my-numbers</a></td></tr>
+        <tr><td>مجلس الوكلاء</td><td><a href="https://loda5070-creator.github.io/majlis/" target="_blank" rel="noopener">loda5070-creator.github.io/majlis</a></td></tr>
+        <tr><td>صفحة المنتجات</td><td><a href="https://loda5070-creator.github.io/books/" target="_blank" rel="noopener">loda5070-creator.github.io/books</a></td></tr>
+        <tr><td>عينة مذكرة التاريخ</td><td><a href="https://loda5070-creator.github.io/books/history-sample.pdf" target="_blank" rel="noopener">history-sample.pdf</a></td></tr>
+        <tr><td>قناة إثبات</td><td><a href="https://www.youtube.com/@ithbat" target="_blank" rel="noopener">youtube.com/@ithbat</a></td></tr>
+        <tr><td>تليجرام الدهب (عربي)</td><td><a href="https://t.me/dahab_signals_eg" target="_blank" rel="noopener">t.me/dahab_signals_eg</a></td></tr>
+        <tr><td>تليجرام الدهب (إنجليزي)</td><td><a href="https://t.me/MohamedAliGold" target="_blank" rel="noopener">t.me/MohamedAliGold</a></td></tr>
+        <tr><td>سجل إشارات الدهب</td><td><a href="https://loda5070-creator.github.io/gold-analysis/signals/" target="_blank" rel="noopener">gold-analysis/signals</a></td></tr>
+        <tr><td>موقع أوفر اكس</td><td><a href="https://overxeg.com" target="_blank" rel="noopener">overxeg.com</a></td></tr>
+      </table>
+    </div>
+  </article>
+
+  <article class="b">
+    <h3>لو حصل خلاف</h3>
+    <p>اللي مكتوب في الصفحة دي هو المرجع. لو حاجة اتغيرت، بتتكتب هنا بتاريخها، والقديم بيتشال — مفيش نسختين متضادتين. ولو انت قلت حاجة غير المكتوب، كلامك هو اللي بيمشي، وبعدها بتتحدث الصفحة.</p>
+  </article>
+</section>
+
+<div class="empty" id="empty">مفيش نتائج للكلمة دي. جرّب كلمة أقصر أو من غير همزات (مثال: «اوفر» بدل «أوفر»).</div>
+
+</main>
+</div>
+
+<footer>
+  دليل تشغيل محمد علي — آخر تحديث ٢٩ ديسمبر ٢٠٢٦. الصفحة دي مرجع داخلي، بتتحدث لما أي قاعدة تتغير.
+</footer>
+
+<script>
+(function(){
+  var q = document.getElementById('q');
+  var hits = document.getElementById('hits');
+  var empty = document.getElementById('empty');
+  var toc = document.getElementById('toc');
+  var veil = document.getElementById('veil');
+  var btn = document.getElementById('menuBtn');
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('.b'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.sec'));
+
+  function norm(s){
+    return (s||'').toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g,'')
+      .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+      .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
+      .replace(/\s+/g,' ').trim();
+  }
+
+  blocks.forEach(function(b){ b._t = norm(b.textContent); });
+
+  function run(){
+    var v = norm(q.value);
+    if(!v){
+      blocks.forEach(function(b){ b.classList.remove('hidden'); });
+      sections.forEach(function(s){ s.classList.remove('hidden'); });
+      empty.classList.remove('on');
+      hits.textContent = '';
+      hits.classList.remove('on');
+      return;
+    }
+    var shown = 0, secHit = 0;
+    sections.forEach(function(s){
+      var own = s.querySelectorAll('.b');
+      var c = 0;
+      Array.prototype.forEach.call(own, function(b){
+        var m = b._t.indexOf(v) !== -1;
+        b.classList.toggle('hidden', !m);
+        if(m) c++;
+      });
+      var vis = c > 0;
+      s.classList.toggle('hidden', !vis);
+      if(vis) secHit++;
+      shown += c;
+    });
+    empty.classList.toggle('on', shown === 0);
+    hits.classList.add('on');
+    hits.textContent = shown === 0 ? '' : shown + ' نتيجة في ' + secHit + ' قسم — اضغط Enter أو انزل للنتايج';
+  }
+
+  q.addEventListener('input', run);
+  q.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      var first = document.querySelector('.b:not(.hidden)');
+      if(first) first.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+    if(e.key === 'Escape'){ q.value=''; run(); }
+  });
+
+  function closeNav(){ toc.classList.remove('open'); veil.classList.remove('on'); }
+  btn.addEventListener('click', function(){
+    toc.classList.add('open'); veil.classList.add('on');
+  });
+  veil.addEventListener('click', closeNav);
+  toc.addEventListener('click', function(e){
+    if(e.target.closest('a')) closeNav();
+  });
+
+  var links = Array.prototype.slice.call(toc.querySelectorAll('a'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = en.target.id;
+          links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+        }
+      });
+    }, {rootMargin:'-72px 0px -65% 0px', threshold:0});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
